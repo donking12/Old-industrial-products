@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة متابعة المراسلات — ليبيا</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e8eaf0;--mut:#9098a8;--accent:#c9a227;--ok:#2ecc71;--part:#f1c40f;--down:#e74c3c}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{margin:0;font-size:26px} .sub{color:var(--mut);font-size:13px;margin-top:6px}
+.badge-note{background:#2a2410;color:#f3d36b;border:1px solid #5c4b16;padding:8px 12px;border-radius:8px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .n{font-size:30px;font-weight:700;color:var(--accent)} .card .l{font-size:12px;color:var(--mut);margin-top:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer}
+button.on{background:var(--accent);color:#15130a;border-color:var(--accent);font-weight:700}
+.search{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--txt);min-width:240px;outline:none}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th{background:#1d212a;text-align:right;padding:11px 10px;color:#cfd4de;font-weight:600;white-space:nowrap}
+td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#1b1f28} a{color:#8fb7ff;text-decoration:none;font-size:12px} .muted{color:var(--mut);font-size:11px} .contact{font-size:12px;line-height:1.6}
+.b-hi{background:#3a2a0b;color:#f5c84c;padding:2px 8px;border-radius:99px;font-size:11px}
+.b-mid{background:#20293a;color:#9db8e8;padding:2px 8px;border-radius:99px;font-size:11px}
+.b-low{background:#262626;color:#aaa;padding:2px 8px;border-radius:99px;font-size:11px}
+.v-ok{color:var(--ok)} .v-part{color:var(--part)} .v-down{color:var(--down)}
+.st{color:var(--mut);font-size:11px;border:1px dashed #3a4150;padding:2px 8px;border-radius:99px}
+.st-ready{color:#8ee6a8;border:1px solid #2b5c3a;background:#12241a;border-style:solid}
+.st-sent{color:#8ee6a8;border:1px solid #2b5c3a;background:#12241a;border-style:solid}
+footer{margin-top:22px;color:var(--mut);font-size:12px;line-height:1.8}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)} th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body><div class="wrap">
+<header><div><h1>لوحة متابعة المراسلات — ليبيا</h1>
+<div class="sub">شحن دولي وتحصيل حصيلة التصدير · المرسل: م. سيف الدين أبو شحمه — SAYFULDEEN ALI ABDULSALAM · w@w.com.ly · آخر تحديث 2026-12-07</div></div>
+<div class="badge-note">6 رسائل جاهزة للنسخ — الإرسال يدوي من بريدك بعد المراجعة — 4 مرسلة حتى الآن</div></header>
+<div class="cards">
+<div class="card"><div class="n">74</div><div class="l">إجمالي الجهات</div></div>
+<div class="card"><div class="n">23</div><div class="l">شركات شحن</div></div>
+<div class="card"><div class="n">27</div><div class="l">مصارف ومؤسسات مالية</div></div>
+<div class="card"><div class="n">40</div><div class="l">بيانات مؤكدة</div></div>
+<div class="card"><div class="n">16</div><div class="l">أولوية أولى</div></div>
+<div class="card"><div class="n">6</div><div class="l">رسائل جاهزة للإرسال</div></div>
+<div class="card"><div class="n">4</div><div class="l">رسائل مرسلة</div></div>
+</div>
+<div class="toolbar">
+<button class="on" data-f="all">الكل</button>
+<button data-f="ship">شحن</button>
+<button data-f="bank">مصارف</button>
+<button data-f="p1">أولوية 1</button>
+<button data-f="batch1">الدفعة الأولى (10)</button>
+<button data-f="ok">مؤكد فقط</button>
+<input class="search" id="q" placeholder="ابحث بالاسم أو البريد...">
+</div>
+<table><thead><tr><th>الجهة</th><th>النوع</th><th>الموقع</th><th>البريد / الهاتف</th><th>القناة</th><th>التحقق</th><th>الأولوية</th><th>الحالة</th></tr></thead>
+<tbody id="tb"><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>HudHud Worldwide Logistics</strong><br><span class="muted">وكيل شحن دولي / لوجستيات</span></td>
+<td>شحن</td><td><a href="https://hwl.ly" target="_blank" rel="noopener">https://hwl.ly</a></td><td class="contact">sales@hwl.ly<br> info@hwl.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-sent">أُرسلت</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>International Shipping Agency (ISAC / ISCO)</strong><br><span class="muted">وكيل شحن وتخليص</span></td>
+<td>شحن</td><td><a href="https://internationalshipping.ly" target="_blank" rel="noopener">https://internationalshipping.ly</a></td><td class="contact">info@internationalshipping.ly<br> customer_service@internationalshipping.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-sent">أُرسلت</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Arroban International Shipping</strong><br><span class="muted">وكيل شحن دولي</span></td>
+<td>شحن</td><td><a href="https://arroban.com" target="_blank" rel="noopener">https://arroban.com</a></td><td class="contact">info@arroban.com<br> shipping@arroban.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-sent">أُرسلت</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Gazelle Express Services</strong><br><span class="muted">شحن سريع / وكيل</span></td>
+<td>شحن</td><td><a href="https://www.gazelle.ly ؛ https://gazelle-express.com" target="_blank" rel="noopener">https://www.gazelle.ly ؛ https://gazelle-express.com</a></td><td class="contact">info@gazelle.ly<br> sales@gazelle.ly<br> info@gazelle-express.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-sent">أُرسلت</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>SKY Shipping &amp; Logistics</strong><br><span class="muted">شحن ولوجستيات</span></td>
+<td>شحن</td><td><a href="https://sky.com.ly" target="_blank" rel="noopener">https://sky.com.ly</a></td><td class="contact">skylogistics@sky.com.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-ready">رسالة جاهزة</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Addawam Cargo</strong><br><span class="muted">شحن وتخليص</span></td>
+<td>شحن</td><td><a href="https://www.addawam.com" target="_blank" rel="noopener">https://www.addawam.com</a></td><td class="contact">info@addawam.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-ready">رسالة جاهزة</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="0">
+<td><strong>MESC — Middle East Shipping Co.</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://mesc.ly" target="_blank" rel="noopener">https://mesc.ly</a></td><td class="contact">middleeast@mesc.ly<br> ops@mesc.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="1" data-verify="مؤكد" data-batch="0">
+<td><strong>Alruswa Shipping Agency</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://alruswa.com" target="_blank" rel="noopener">https://alruswa.com</a></td><td class="contact">info@alruswa.com<br> sales@alruswa.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Caspian Sea Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://caspianseashipping.ly" target="_blank" rel="noopener">https://caspianseashipping.ly</a></td><td class="contact">info@caspianseashipping.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد (الموقع متوقف)" data-batch="0">
+<td><strong>Fast Freight Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://www.shipfastly.com" target="_blank" rel="noopener">https://www.shipfastly.com</a></td><td class="contact">info@shipfastly.com</td>
+<td>بريد إلكتروني</td><td><span class="v-ok">مؤكد (الموقع متوقف)</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد (الموقع موقوف)" data-batch="0">
+<td><strong>Etihad Shipping Libya</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://www.etihadshipping.com" target="_blank" rel="noopener">https://www.etihadshipping.com</a></td><td class="contact">logistic@etihadshipping.com</td>
+<td>بريد إلكتروني</td><td><span class="v-ok">مؤكد (الموقع موقوف)</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>LibMar Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://libyamar.com" target="_blank" rel="noopener">https://libyamar.com</a></td><td class="contact">info@libyamar.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Manarat Al Madina Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td>—</td><td class="contact">arebi@masa-shipping.com.ly</td>
+<td>بريد إلكتروني</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Melita Shipping</strong><br><span class="muted">شحن بحري وحاويات</span></td>
+<td>شحن</td><td><a href="https://melitashipping.com" target="_blank" rel="noopener">https://melitashipping.com</a></td><td class="contact">info@melitashipping.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>North Delta Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://northdelta.ly" target="_blank" rel="noopener">https://northdelta.ly</a></td><td class="contact">forwarder@northdelta.ly<br> agency@northdelta.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Roban Global Maritime</strong><br><span class="muted">وكيل شحن / بحري</span></td>
+<td>شحن</td><td><a href="https://rubanmaritime.com" target="_blank" rel="noopener">https://rubanmaritime.com</a></td><td class="contact">info@rubanmaritime.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Samawat Maritime</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://sdb.ly" target="_blank" rel="noopener">https://sdb.ly</a></td><td class="contact">info@sdb.ly<br> a.abufares@sdb.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Tripolitania Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://tripolitania.ly" target="_blank" rel="noopener">https://tripolitania.ly</a></td><td class="contact">info@tripolitania.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Um Albehar Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://www.uasco.ly" target="_blank" rel="noopener">https://www.uasco.ly</a></td><td class="contact">info@uasco.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="3" data-verify="مؤكد" data-batch="0">
+<td><strong>Masa Shipping</strong><br><span class="muted">وكيل شحن</span></td>
+<td>شحن</td><td><a href="https://www.masa-shipping.com.ly" target="_blank" rel="noopener">https://www.masa-shipping.com.ly</a></td><td class="contact">info@masa-shipping.com.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="3" data-verify="مؤكد (نموذج فقط)" data-batch="0">
+<td><strong>Maersk Libya</strong><br><span class="muted">خط ملاحي</span></td>
+<td>شحن</td><td><a href="https://www.maersk.com/local-information/europe/libya" target="_blank" rel="noopener">https://www.maersk.com/local-information/europe/libya</a></td><td class="contact">—</td>
+<td>نموذج موقع</td><td><span class="v-ok">مؤكد (نموذج فقط)</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="3" data-verify="مؤكد (نموذج + CAPTCHA)" data-batch="0">
+<td><strong>Aramex Libya</strong><br><span class="muted">شحن سريع</span></td>
+<td>شحن</td><td><a href="https://www.aramex.com/ly/en" target="_blank" rel="noopener">https://www.aramex.com/ly/en</a></td><td class="contact">—</td>
+<td>نموذج موقع (CAPTCHA)</td><td><span class="v-ok">مؤكد (نموذج + CAPTCHA)</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="شحن" data-prio="4" data-verify="غير متاح" data-batch="0">
+<td><strong>DHL Libya</strong><br><span class="muted">شحن سريع</span></td>
+<td>شحن</td><td><a href="https://www.dhl.com" target="_blank" rel="noopener">https://www.dhl.com</a></td><td class="contact">—</td>
+<td>—</td><td><span class="v-down">غير متاح</span></td>
+<td><span class="b-low">P4</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مؤسسة مالية" data-prio="3" data-verify="مؤكد" data-batch="0">
+<td><strong>Central Bank of Libya</strong><br><span class="muted">مصرف مركزي / جهة تنظيمية</span></td>
+<td>مؤسسة مالية</td><td><a href="https://cbl.gov.ly" target="_blank" rel="noopener">https://cbl.gov.ly</a></td><td class="contact">+218 21 4441481<br> +218 21 3333599</td>
+<td>نموذج موقع</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Jumhouria Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.jbank.ly" target="_blank" rel="noopener">https://www.jbank.ly</a></td><td class="contact">info@jbank.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-ready">رسالة جاهزة</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="جزئي" data-batch="0">
+<td><strong>National Commercial Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.ncb.ly" target="_blank" rel="noopener">https://www.ncb.ly</a></td><td class="contact">ceoia@ncb.ly<br> ceofa@ncb.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-part">جزئي</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Wahda Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://wahdabank.com.ly" target="_blank" rel="noopener">https://wahdabank.com.ly</a></td><td class="contact">info@wahdabank.com.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="3" data-verify="متوقف" data-batch="0">
+<td><strong>Sahara Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.saharabank.ly" target="_blank" rel="noopener">https://www.saharabank.ly</a></td><td class="contact">+218 21 3337182</td>
+<td>هاتف</td><td><span class="v-down">متوقف</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Bank of Commerce &amp; Development</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.bcd.ly" target="_blank" rel="noopener">https://www.bcd.ly</a></td><td class="contact">info@bcd.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-ready">رسالة جاهزة</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="0">
+<td><strong>North Africa Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://nab.ly" target="_blank" rel="noopener">https://nab.ly</a></td><td class="contact">Cs@nab.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="جزئي" data-batch="0">
+<td><strong>Aman Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.aman-bank.com" target="_blank" rel="noopener">https://www.aman-bank.com</a></td><td class="contact">+218 21 3660600</td>
+<td>نموذج موقع</td><td><span class="v-part">جزئي</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="4" data-verify="متوقف" data-batch="0">
+<td><strong>Al-Ejmaa Al-Arabi Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://ejmaa.aabank.ly" target="_blank" rel="noopener">https://ejmaa.aabank.ly</a></td><td class="contact">+218 61 9090128</td>
+<td>هاتف</td><td><span class="v-down">متوقف</span></td>
+<td><span class="b-low">P4</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Libyan Foreign Bank</strong><br><span class="muted">تمويل خارجي واستثمار</span></td>
+<td>مصرف</td><td><a href="https://www.lfb.ly" target="_blank" rel="noopener">https://www.lfb.ly</a></td><td class="contact">info@lafbank.com<br> CustomerCare@lafbank.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-ready">رسالة جاهزة</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="1">
+<td><strong>Bank ABC Libya (First Gulf Libyan Bank)</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.bankfab.com/ar-ly" target="_blank" rel="noopener">https://www.bankfab.com/ar-ly</a></td><td class="contact">info@fglb.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st st-ready">رسالة جاهزة</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Alwaha Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.alwahabank.ly" target="_blank" rel="noopener">https://www.alwahabank.ly</a></td><td class="contact">support@alwahabank.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="0">
+<td><strong>United Bank for Commerce &amp; Investment</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.ubci-libya.com" target="_blank" rel="noopener">https://www.ubci-libya.com</a></td><td class="contact">info@ubci-libya.com</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="1" data-verify="مؤكد" data-batch="0">
+<td><strong>ATIB Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://atib.ly" target="_blank" rel="noopener">https://atib.ly</a></td><td class="contact">contact@atib.ly<br> info@atib.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-hi">P1</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="4" data-verify="متوقف" data-batch="0">
+<td><strong>Mediterranean Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.meditbank.ly" target="_blank" rel="noopener">https://www.meditbank.ly</a></td><td class="contact">+218 61 9082161</td>
+<td>هاتف</td><td><span class="v-down">متوقف</span></td>
+<td><span class="b-low">P4</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Nouran Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://nub.ly" target="_blank" rel="noopener">https://nub.ly</a></td><td class="contact">info@nub.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="4" data-verify="متوقف" data-batch="0">
+<td><strong>Alwafa Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://alwafabank.com" target="_blank" rel="noopener">https://alwafabank.com</a></td><td class="contact">+218 21 4815139</td>
+<td>هاتف</td><td><span class="v-down">متوقف</span></td>
+<td><span class="b-low">P4</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Al-Tadamun Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://www.tab.ly" target="_blank" rel="noopener">https://www.tab.ly</a></td><td class="contact">cs@tab.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="4" data-verify="متوقف" data-batch="0">
+<td><strong>Libyan Islamic Bank</strong><br><span class="muted">مصرف إسلامي</span></td>
+<td>مصرف</td><td><a href="https://www.lib.com.ly" target="_blank" rel="noopener">https://www.lib.com.ly</a></td><td class="contact">+218 21 4440035</td>
+<td>هاتف</td><td><span class="v-down">متوقف</span></td>
+<td><span class="b-low">P4</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="جزئي" data-batch="0">
+<td><strong>Yaqeen Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://yaqeenbank.ly" target="_blank" rel="noopener">https://yaqeenbank.ly</a></td><td class="contact">+218 21 3660890</td>
+<td>نموذج موقع</td><td><span class="v-part">جزئي</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="جزئي" data-batch="0">
+<td><strong>Andalus Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://andalusbank.com" target="_blank" rel="noopener">https://andalusbank.com</a></td><td class="contact">+218 21 4445023<br> +218 21 4445024</td>
+<td>نموذج موقع</td><td><span class="v-part">جزئي</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Arab Islamic Bank for Investment</strong><br><span class="muted">مصرف إسلامي</span></td>
+<td>مصرف</td><td><a href="https://www.aiib.ly" target="_blank" rel="noopener">https://www.aiib.ly</a></td><td class="contact">info@aiib.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="3" data-verify="مؤكد" data-batch="0">
+<td><strong>Daman Islamic Bank</strong><br><span class="muted">مصرف إسلامي</span></td>
+<td>مصرف</td><td><a href="https://dib.ly" target="_blank" rel="noopener">https://dib.ly</a></td><td class="contact">info@dib.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="3" data-verify="مؤكد" data-batch="0">
+<td><strong>Islamic Finance Bank</strong><br><span class="muted">مصرف إسلامي</span></td>
+<td>مصرف</td><td><a href="https://ifb.ly/ar" target="_blank" rel="noopener">https://ifb.ly/ar</a></td><td class="contact">info@ifb.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="3" data-verify="مؤكد" data-batch="0">
+<td><strong>NU Bank (National Union)</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://nubank.ly" target="_blank" rel="noopener">https://nubank.ly</a></td><td class="contact">info@nubank.ly</td>
+<td>بريد إلكتروني</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="3" data-verify="مؤكد" data-batch="0">
+<td><strong>Imaar Bank</strong><br><span class="muted">مصرف تجاري</span></td>
+<td>مصرف</td><td><a href="https://imaarbank.ly" target="_blank" rel="noopener">https://imaarbank.ly</a></td><td class="contact">info@imaarbank.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-low">P3</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="مصرف" data-prio="2" data-verify="مؤكد" data-batch="0">
+<td><strong>Siraj Islamic Bank</strong><br><span class="muted">مصرف إسلامي</span></td>
+<td>مصرف</td><td><a href="https://www.sib.com.ly" target="_blank" rel="noopener">https://www.sib.com.ly</a></td><td class="contact">info@sib.com.ly</td>
+<td>بريد إلكتروني + نموذج</td><td><span class="v-ok">مؤكد</span></td>
+<td><span class="b-mid">P2</span></td><td><span class="st">لم يُرسل</span></td></tr><tr data-type="منصة" data-prio="1" data-verify="بحث" data-batch="0">
+<td><strong>Brand Name Pencils</strong><br><span class="muted">شراء مقتنيات قديمة</span></td>
+<td>منصة</td>
+<td><a href="https://brandnamepencils.com/faqs" target="_blank" rel="noopener">https://brandnamepencils.com/faqs</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P1</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="2" data-verify="بحث" data-batch="0">
+<td><strong>Potteries Auctions</strong><br><span class="muted">مزاد مقتنيات</span></td>
+<td>مزاد</td>
+<td><a href="https://www.potteriesauctions.com/news/antique-collectable-writing-instruments-valuations-auctions" target="_blank" rel="noopener">https://www.potteriesauctions.com/news/antique-collectable-writing-instruments-valuations-auctions</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P2</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مشتري" data-prio="2" data-verify="بحث" data-batch="0">
+<td><strong>Heritage Collectables</strong><br><span class="muted">مشترٍ مقتنيات</span></td>
+<td>مشتري</td>
+<td><a href="https://www.heritagecollectables.com/selling-pens" target="_blank" rel="noopener">https://www.heritagecollectables.com/selling-pens</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P2</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مشتري" data-prio="2" data-verify="بحث" data-batch="0">
+<td><strong>Cash for Vintage</strong><br><span class="muted">مشتري مقتنيات</span></td>
+<td>مشتري</td>
+<td><a href="https://www.cashforvintage.co.uk/writing-instruments" target="_blank" rel="noopener">https://www.cashforvintage.co.uk/writing-instruments</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P2</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Sotheby s Science</strong><br><span class="muted">مزاد تاريخي</span></td>
+<td>مزاد</td>
+<td><a href="https://www.sothebys.com/en/sell/science-and-technology" target="_blank" rel="noopener">https://www.sothebys.com/en/sell/science-and-technology</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Bonhams</strong><br><span class="muted">مزاد مقتنيات</span></td>
+<td>مزاد</td>
+<td><a href="https://sell.bonhams.com/" target="_blank" rel="noopener">https://sell.bonhams.com/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Christie s</strong><br><span class="muted">مزاد مقتنيات</span></td>
+<td>مزاد</td>
+<td><a href="https://www.christies.com/help/selling-guide/overview" target="_blank" rel="noopener">https://www.christies.com/help/selling-guide/overview</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="2" data-verify="بحث" data-batch="0">
+<td><strong>Apex Auctions</strong><br><span class="muted">مزاد مقتنيات صناعية</span></td>
+<td>مزاد</td>
+<td><a href="https://www.apexauctions.com/selling/" target="_blank" rel="noopener">https://www.apexauctions.com/selling/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P2</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Troostwijk Auctions</strong><br><span class="muted">مزاد مقتنيات صناعية</span></td>
+<td>مزاد</td>
+<td><a href="https://www.troostwijkauctions.com/en/sell-with-confidence" target="_blank" rel="noopener">https://www.troostwijkauctions.com/en/sell-with-confidence</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="منصة" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Auctelia</strong><br><span class="muted">منصة مقتنيات</span></td>
+<td>منصة</td>
+<td><a href="https://welcome.auctelia.com/sell/" target="_blank" rel="noopener">https://welcome.auctelia.com/sell/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Industrial Discount</strong><br><span class="muted">سوق مقتنيات</span></td>
+<td>سوق</td>
+<td><a href="https://www.industrialdiscount.com/" target="_blank" rel="noopener">https://www.industrialdiscount.com/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="مزاد" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Surplex</strong><br><span class="muted">مزاد مقتنيات</span></td>
+<td>مزاد</td>
+<td><a href="https://www.surplex.com/en/" target="_blank" rel="noopener">https://www.surplex.com/en/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>RESALE</strong><br><span class="muted">سوق مقتنيات صناعية</span></td>
+<td>سوق</td>
+<td><a href="https://www.resale.info/en/" target="_blank" rel="noopener">https://www.resale.info/en/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="منصة" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Machinio</strong><br><span class="muted">منصة آلات</span></td>
+<td>منصة</td>
+<td><a href="https://www.machinio.com/sell" target="_blank" rel="noopener">https://www.machinio.com/sell</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Exapro</strong><br><span class="muted">سوق مقتنيات</span></td>
+<td>سوق</td>
+<td><a href="https://www.exapro.com/sell-your-used-plant-machinery/" target="_blank" rel="noopener">https://www.exapro.com/sell-your-used-plant-machinery/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="منصة" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Kitmondo</strong><br><span class="muted">منصة آلات</span></td>
+<td>منصة</td>
+<td><a href="https://www.kitmondo.com/sell-used-equipment/" target="_blank" rel="noopener">https://www.kitmondo.com/sell-used-equipment/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="منصة" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>MachineLinker</strong><br><span class="muted">منصة آلات</span></td>
+<td>منصة</td>
+<td><a href="https://www.machinelinker.com/" target="_blank" rel="noopener">https://www.machinelinker.com/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>eMachy</strong><br><span class="muted">سوق مقتنيات</span></td>
+<td>سوق</td>
+<td><a href="https://emachy.com/en/" target="_blank" rel="noopener">https://emachy.com/en/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Surplus Record</strong><br><span class="muted">سوق مقتنيات</span></td>
+<td>سوق</td>
+<td><a href="https://surplusrecord.com/" target="_blank" rel="noopener">https://surplusrecord.com/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="2" data-verify="بحث" data-batch="0">
+<td><strong>Surplus Stock Worldwide</strong><br><span class="muted">سوق مقتنيات</span></td>
+<td>سوق</td>
+<td><a href="https://www.surplusstockworldwide.com/" target="_blank" rel="noopener">https://www.surplusstockworldwide.com/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P2</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>StokArti</strong><br><span class="muted">سوق مقتنيات</span></td>
+<td>سوق</td>
+<td><a href="https://stokarti.com/en" target="_blank" rel="noopener">https://stokarti.com/en</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="منصة" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Longshore</strong><br><span class="muted">منصة مقتنيات</span></td>
+<td>منصة</td>
+<td><a href="https://longshore.trade/market/" target="_blank" rel="noopener">https://longshore.trade/market/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Spare-Place</strong><br><span class="muted">سوق قطع غيار</span></td>
+<td>سوق</td>
+<td><a href="https://www.spare-place.com/en" target="_blank" rel="noopener">https://www.spare-place.com/en</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+<tr data-type="سوق" data-prio="3" data-verify="بحث" data-batch="0">
+<td><strong>Machinery-parts</strong><br><span class="muted">سوق قطع غيار</span></td>
+<td>سوق</td>
+<td><a href="https://machinery-parts.com/" target="_blank" rel="noopener">https://machinery-parts.com/</a></td>
+<td class="contact">—</td>
+<td>موقع/منصة</td>
+<td><span class="v-part">بحث</span></td>
+<td><span class="b-low">P3</span></td>
+<td><span class="st">لم تُفحص بعد</span></td>
+</tr>
+</tbody></table>
+<footer>
+مصادر التحقق: المواقع الرسمية، دليل المصارف التجارية لمصرف ليبيا المركزي، ودليل أعضاء FIATA (ليبيا).<br>
+الحالات: مؤكد = ظاهر على المصدر الرسمي · جزئي = نموذج فقط أو بريد محمي · متوقف = الموقع لا يعمل حالياً · رسالة جاهزة = مسودة مكتوبة بانتظار إرسال المستخدم.<br>
+ملاحظة: لا يوجد إرسال تلقائي. تُنسخ الرسالة من ملف الدفعة الأولى وتُرسل يدوياً، ثم يُسجَّل تاريخ الإرسال والرد في <code>02_سجل_المتابعة.csv</code>.
+</footer></div>
+<script>
+const rows=[...document.querySelectorAll('#tb tr')];
+let f='all';
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase();
+ rows.forEach(r=>{const t=r.dataset.type,p=r.dataset.prio,v=r.dataset.verify,b=r.dataset.batch;
+  let ok=(f==='all')||(f==='ship'&&t==='شحن')||(f==='bank'&&t!=='شحن')||(f==='p1'&&p==='1')||(f==='batch1'&&b==='1')||(f==='ok'&&v.startsWith('مؤكد'));
+  if(q) ok=ok&&r.innerText.toLowerCase().includes(q); r.style.display=ok?'':'none';});}
+document.querySelectorAll('.toolbar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.toolbar button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply();});
+document.getElementById('q').oninput=apply;
+</script></body></html>
